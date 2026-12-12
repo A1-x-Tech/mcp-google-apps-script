@@ -230,7 +230,7 @@ Say "connect Google Apps Script" and the assistant runs the flow with you:
 3. `start_login` returns a Google consent link. Open it **on this machine** and approve; the code comes back to a one-shot listener on `127.0.0.1` (PKCE), never through the chat.
 4. `finish_login` exchanges the code and saves the tokens to `~/.config/mcp-google-apps-script/credentials.json` (mode 0600) and verifies them with a real Apps Script API call — so an API that is still switched off is caught right there.
 
-The tokens are re-read on every call, so the connection works immediately — no restart of the AI app. `auth_status` shows what is connected, `logout` revokes and deletes it.
+The tokens are re-read on every call, so the connection works immediately — no restart of the AI app. `auth_status` shows what is connected, `logout` deletes it locally.
 
 ### Environment variables (CI, unattended installs)
 
